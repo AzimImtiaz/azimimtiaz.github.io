@@ -24,6 +24,4 @@ npx http-server
 
 Then open the address it prints.
 
-## Credits
 
-The design and code are based on the portfolio site of [Ravi K Gupta](https://github.com/devravik/devravik.github.io).
