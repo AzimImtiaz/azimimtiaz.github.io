@@ -28,7 +28,6 @@ Thumbs.db
 
 # Exported output or generated docs
 *.pdf
-!assets/azimcv.pdf
 *.docx
 str.txt
 resume-output/
