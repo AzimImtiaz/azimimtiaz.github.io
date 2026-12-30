@@ -331,7 +331,7 @@ const researchSection = () => {
   return `
     <section id="research" class="section">
       <div class="wrap">
-        ${sectionHead("04", "Research", research.heading, "RESEARCH", research.summary)}
+        ${sectionHead("04", "Research", research.heading, research.heading, research.summary)}
         <div class="stack">
           <div class="card reveal">
             <h3 class="subheading">Interests</h3>
