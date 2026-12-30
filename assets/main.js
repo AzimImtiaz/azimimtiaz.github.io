@@ -363,8 +363,13 @@ const organizationSection = () => {
             organization.items,
             (item) => `
             <article class="card edu reveal">
-              <h3 class="card__title">${item.role}</h3>
-              <p class="meta">${item.name}</p>
+              <div class="edu__head">
+                <div>
+                  <h3 class="card__title">${item.role}</h3>
+                  <p class="meta">${item.name}</p>
+                </div>
+                ${item.period ? `<p class="meta edu__period">${item.period}</p>` : ""}
+              </div>
             </article>`
           )}
         </div>
@@ -393,7 +398,7 @@ const jobCard = (role) => {
             <span>${role.location}</span>
           </div>
         </div>
-        <p class="prose-line">${role.summary}</p>
+        ${role.summary ? `<p class="prose-line">${role.summary}</p>` : ""}
         ${role.bullets ? `<ul class="list">${each(role.bullets, (b) => `<li>${b}</li>`)}</ul>` : ""}
         <div class="chips">${each(role.techStack, chip)}</div>
       </div>

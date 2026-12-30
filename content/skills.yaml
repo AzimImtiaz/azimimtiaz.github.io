@@ -7,6 +7,8 @@ categories:
       - Simulink
       - ADS (Advanced Design System)
       - LTspice
+      - OrCAD PSpice
+      - Ansys Lumerical
       - Proteus
       - AutoCAD Electrical
       - Circuit Simulation
@@ -40,6 +42,7 @@ categories:
       - React
       - SQLite & PostgreSQL
       - Git & GitHub
+      - Microsoft Excel
 
   - name: Research & Technical Skills
     items:

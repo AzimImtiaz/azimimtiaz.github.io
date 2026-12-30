@@ -150,7 +150,7 @@ items:
     category: Power Engineering
     role: Electrical Engineering Student
     period: 2025
-    layout: third
+    layout: half
     description: >-
       Designed a 64 kVA distribution transformer using a Delta-Star (Δ-Y) configuration with a
       6.6 kV primary and 433 V secondary voltage, focusing on practical electrical design and
@@ -167,7 +167,7 @@ items:
     category: Electronics
     role: Engineering Student
     period: 2025
-    layout: third
+    layout: half
     description: >-
       Developed a multi-level water level monitoring system with automatic pump control and an
       alarm system using a 555 Timer IC and electronic switching circuits.
@@ -183,7 +183,7 @@ items:
     category: Embedded Systems & IoT
     role: Engineering Student
     period: 2026
-    layout: third
+    layout: half
     description: >-
       Developed an ECG monitoring system using an ESP32 and AD8232 ECG sensor, with signal
       acquisition and IoT connectivity for remote monitoring and data visualization.
@@ -194,4 +194,20 @@ items:
       - MQTT
       - IoT
       - Ubidots
+    links: []
+
+  - name: ESP32 Temperature & Humidity Monitor
+    category: Embedded Systems & Instrumentation
+    role: Course Project (EEE 354)
+    period: 2026
+    layout: half
+    description: >-
+      Developed a low-cost digital temperature and humidity monitoring system with a project team. It
+      shows real-time readings and warns with an LED and buzzer when the temperature gets high.
+      Calibration and filtering make the readings more accurate and stable.
+    techStack:
+      - ESP32
+      - Sensors
+      - Calibration
+      - Filtering
     links: []

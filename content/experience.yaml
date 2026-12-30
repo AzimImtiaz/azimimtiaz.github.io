@@ -3,10 +3,15 @@ heading: Experience
 summary: Academic, project, and leadership experience in electrical engineering, technology, and event coordination.
 
 roles:
-  - company: CUET Integration Bee 2025
+  - company: TEDx CUET
+    title: Executive, Sponsorship Management
+    location: Chittagong University of Engineering & Technology, Bangladesh
+    period: Mar 2025 – Present
+
+  - company: CUET Integration Bee
     title: Event Coordinator
     location: Chittagong University of Engineering & Technology, Bangladesh
-    period: 2025
+    period: Jun 2025 – Jul 2026
     summary: >-
       Worked as an Event Coordinator for CUET Integration Bee 2025, contributing to event planning,
       coordination, communication, and overall execution.
@@ -20,5 +25,10 @@ roles:
   - company: Hult Prize 2025 (CUET Campus)
     title: Executive, Judges and Participants Management
     location: Chittagong University of Engineering & Technology, Bangladesh
-    period: 2025
+    period: Feb 2025 – Oct 2025
     summary: Managed judges and participants for the CUET campus round.
+
+  - company: CUET Integration Bee
+    title: Junior Executive
+    location: Chittagong University of Engineering & Technology, Bangladesh
+    period: Oct 2024 – Jun 2025
