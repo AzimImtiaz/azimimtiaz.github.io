@@ -6,6 +6,7 @@ categories:
       - MATLAB
       - Simulink
       - ADS (Advanced Design System)
+      - LTspice
       - Proteus
       - AutoCAD Electrical
       - Circuit Simulation
@@ -27,7 +28,18 @@ categories:
       - C++
       - Python
       - MATLAB Programming
-      - Machine Language
+      - TypeScript
+      - SQL
+      - 8086 Assembly
+
+  - name: Software & Data Tools
+    items:
+      - OpenCV & MediaPipe
+      - pandas & Matplotlib
+      - Flask
+      - React
+      - SQLite & PostgreSQL
+      - Git & GitHub
 
   - name: Research & Technical Skills
     items:

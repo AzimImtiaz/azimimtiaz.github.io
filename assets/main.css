@@ -791,6 +791,57 @@ main {
   color: var(--accent);
 }
 
+/* Coursework */
+.levels {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+
+.courses {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.course__code {
+  padding-top: 2px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.course__title {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.course__projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+}
+
+.course__projects .link {
+  font-size: 0.82rem;
+}
+
+/* Research */
+.study .prose-line {
+  margin: 10px 0 12px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
 /* Experience */
 .timeline {
   display: grid;
@@ -889,6 +940,16 @@ main {
   object-fit: cover;
   object-position: top;
   transition: transform 0.6s ease;
+}
+
+.project__media--contain {
+  background: #fff;
+}
+
+.project__media--contain img {
+  padding: 10px;
+  object-fit: contain;
+  object-position: center;
 }
 
 .project__body {
@@ -1079,6 +1140,10 @@ main {
     gap: 18px;
   }
 
+  .skill-box:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .edu__head {
     flex-direction: row;
     justify-content: space-between;
@@ -1215,6 +1280,11 @@ main {
 
   .hero__tagline {
     font-size: 1.15rem;
+  }
+
+  .levels {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
   }
 
   /* Bento grid for projects */
@@ -1627,6 +1697,42 @@ main {
 
   .chip:last-child::after {
     content: "";
+  }
+
+  /* Coursework: titles only, without the project links */
+  .levels {
+    display: block;
+  }
+
+  .level {
+    margin: 0 0 6px;
+    break-inside: avoid;
+  }
+
+  .level .meta,
+  .course__code,
+  .course__projects {
+    display: none;
+  }
+
+  .courses {
+    margin: 0;
+  }
+
+  .course,
+  .course div,
+  .course__title {
+    display: inline;
+    padding: 0;
+    font-size: 9pt;
+  }
+
+  .course:not(:last-child)::after {
+    content: " · ";
+  }
+
+  .study .prose-line {
+    margin: 0 0 4px;
   }
 
   /* Skills */

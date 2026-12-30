@@ -2,8 +2,7 @@
 import * as yaml from "./vendor/js-yaml.mjs";
 
 
-const CONTENT_FILES = ["hero", "skills", "projects", "experience", "education", "contact", "profiles"];
-const LOGO_DIR = "./assets/logos/";
+const CONTENT_FILES = ["hero", "skills", "projects", "experience", "education", "coursework", "research", "contact", "profiles"];
 const AVATAR_SRC = "./azim-avatar.png";
 const DEFAULT_FOCUS = ["MATLAB", "Simulink", "Power Systems", "Renewable Energy", "Embedded Systems", "Circuit Design"];
 
@@ -21,8 +20,6 @@ const NAV = [
 
 // Sections that do not have YAML content yet.
 const PLACEHOLDER_TEXT = {
-  coursework: "Coursework content will be added here.",
-  research: "Research projects, interests, and ongoing work will be added here.",
   organization: "Organizational involvement, leadership roles, and memberships will be added here.",
 };
 
@@ -52,7 +49,7 @@ const ICONS = {
     '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
   check: '<polyline points="20 6 9 17 4 12"/>',
   up: '<polyline points="18 15 12 9 6 15"/>',
-  // Fallback glyphs for skills that have no brand logo.
+  // Glyphs for skill chips.
   layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
   database:
     '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
@@ -71,67 +68,6 @@ const ICONS = {
 const icon = (name, className = "") =>
   `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
-
-const LOGOS = [
-  ["laravel", "laravel-com-logo.png"],
-  ["php", "php-net-logo.png"],
-  ["codeigniter", "codeigniter-com-logo.png"],
-  ["wordpress", "wordpress-com-logo.png"],
-  ["apache", "apache-org-logo.png"],
-  ["graphql", "graphql-org-logo.png"],
-  ["grpc", "grpc-io-logo.png"],
-  ["kafka", "kafka-summit-org-logo.png"],
-  ["pusher", "pusher-com-logo.png"],
-  ["go", "golangweekly-com-logo.png"],
-  ["javascript", "typescript-com-logo.png"],
-  ["typescript", "typescript-com-logo.png"],
-  ["python", "python-org-logo.png"],
-  ["node", "nodejs-org-logo.png"],
-  ["mysql", "mysql-com-logo.png"],
-  ["mongodb", "mongodb-com-logo.png"],
-  ["postgres", "postgresql-org-logo.png"],
-  ["algolia", "algolia-com-logo.png"],
-  ["meilisearch", "meilisearch-com-logo.png"],
-  ["elastic", "elastic-co-logo.png"],
-  ["aws", "aws-logo.png"],
-  ["digitalocean", "digitalocean-com-logo.png"],
-  ["linux", "ubuntu-com-logo.png"],
-  ["ubuntu", "ubuntu-com-logo.png"],
-  ["vercel", "vercel-com-logo.png"],
-  ["docker", "docker-com-logo.png"],
-  ["kubernetes", "kubernetes-io-logo.png"],
-  ["nginx", "nginx-org-logo.png"],
-  ["github", "github-blog-logo.png"],
-  ["linkedin", "linkedin-com-logo.png"],
-  ["packagist", "packagist-com-logo.png"],
-  ["instagram", "instagram-com-logo.png"],
-  ["stackoverflow", "stackoverflow-com-logo.png"],
-  ["play store", "googleplaylivros-com-logo.png"],
-  ["play.google", "googleplaylivros-com-logo.png"],
-  ["google play", "googleplaylivros-com-logo.png"],
-  ["redis", "redis-net-cn-logo.png"],
-  ["vue", "vuejs-org-logo.png"],
-  ["tailwind", "tailwindcss-com-logo.png"],
-  ["shadcn", "shadcn-io-logo.png"],
-  ["react native", "reactnative-dev-logo.png"],
-  ["react", "react-dev-logo.png"],
-  ["next", "nextjs-org-logo.png"],
-  ["expo", "expo-dev-logo.png"],
-  ["claude", "claude-ai-logo.png"],
-  ["anthropic", "anthropic-com-logo.png"],
-  ["openai", "openai.jpg"],
-  ["deepseek", "deepseek-com-logo.png"],
-  ["cursor", "cursor-com-logo.png"],
-  ["opencode", "opencode-ai-logo.png"],
-  ["google", "google-com-logo.png"],
-  ["fastapi", "tiangolo-com-logo.png"],
-  ["statamic", "statamic-com-logo.png"],
-  ["neon", "neon-com-logo.png"],
-  ["supabase", "supabase-com-logo.png"],
-  ["netlify", "sweet-pie-c52a63-blog-netlify-app-logo.png"],
-  ["ollama", "ollama-com-logo.png"],
-  ["langchain", "langchain-com-logo.png"],
-];
 
 const GLYPHS = [
   ["embedded", "cpu"],
@@ -164,26 +100,9 @@ const bestMatch = (text, table) => {
   return best ? best.value : null;
 };
 
-const logoFor = (text = "") => {
-  const file = bestMatch(text, LOGOS);
-  return file ? `${LOGO_DIR}${file}` : null;
-};
-
-
-const brandLogo = (label = "", href = "") => {
-  if (/live site|website|demo|app/i.test(label)) return null;
-  if (href.includes("github.io") && !/github/i.test(label)) return null;
-  return logoFor(`${label} ${href}`);
-};
-
 const chip = (label) => {
-  const logo = logoFor(label);
   const glyph = bestMatch(label, GLYPHS);
-  const media = logo
-    ? `<img class="chip__logo" src="${logo}" alt="" loading="lazy">`
-    : glyph
-      ? icon(glyph, "chip__logo chip__glyph")
-      : "";
+  const media = glyph ? icon(glyph, "chip__logo chip__glyph") : "";
   return `<span class="chip">${media}<span>${label}</span></span>`;
 };
 
@@ -376,6 +295,68 @@ const educationSection = () => {
     </section>`;
 };
 
+const courseRow = (course, base) => `
+  <li class="course">
+    <span class="course__code">${course.code}</span>
+    <div>
+      <p class="course__title">${course.title}</p>
+      ${
+        course.projects
+          ? `<p class="course__projects">${course.projects
+              .map((p) => `<a class="link" href="${base}${p.path}"${linkAttrs(base)}>${p.label}</a>`)
+              .join("")}</p>`
+          : ""
+      }
+    </div>
+  </li>`;
+
+const courseworkSection = () => {
+  const { coursework } = state.site;
+  return `
+    <section id="coursework" class="section">
+      <div class="wrap">
+        ${sectionHead("03", "Coursework", coursework.heading, "RELEVANT COURSEWORK", coursework.summary)}
+        <div class="levels">
+          ${each(
+            coursework.levels,
+            (level) => `
+            <article class="card level reveal">
+              <h3 class="card__title">${level.name}</h3>
+              <p class="meta">${level.topic}</p>
+              <ul class="courses">${each(level.courses, (c) => courseRow(c, coursework.projectBase))}</ul>
+            </article>`
+          )}
+        </div>
+      </div>
+    </section>`;
+};
+
+const researchSection = () => {
+  const { research } = state.site;
+  return `
+    <section id="research" class="section">
+      <div class="wrap">
+        ${sectionHead("04", "Research", research.heading, "RESEARCH", research.summary)}
+        <div class="stack">
+          <div class="card reveal">
+            <h3 class="subheading">Interests</h3>
+            <ul class="list">${each(research.interests, (item) => `<li>${item}</li>`)}</ul>
+          </div>
+          ${each(
+            research.studies,
+            (study) => `
+            <article class="card study reveal">
+              <h3 class="card__title">${study.title}</h3>
+              <p class="meta">${study.meta}</p>
+              <p class="prose-line">${study.summary}</p>
+              <div class="project__links">${each(study.links, linkWithLogo)}</div>
+            </article>`
+          )}
+        </div>
+      </div>
+    </section>`;
+};
+
 const placeholderSection = (num, id, title, printTitle) => `
   <section id="${id}" class="section">
     <div class="wrap">
@@ -385,7 +366,6 @@ const placeholderSection = (num, id, title, printTitle) => `
   </section>`;
 
 const jobCard = (role) => {
-  const logo = brandLogo(role.company, role.website);
   const company = role.website
     ? `<a class="link link--muted" href="${role.website}"${linkAttrs(role.website)}>${role.company}<span class="print-only"> (${stripUrl(role.website)})</span></a>`
     : role.company;
@@ -396,7 +376,6 @@ const jobCard = (role) => {
       <div class="card job__card">
         <div class="job__head">
           <div class="job__who">
-            ${logo ? `<img class="job__logo" src="${logo}" alt="">` : ""}
             <div>
               <h3 class="card__title">${role.title}</h3>
               <p class="meta">${company}</p>
@@ -429,7 +408,7 @@ const projectCard = (project, printed) => `
   <article class="project project--${project.layout || "half"} reveal${printed ? "" : " print-hide"}">
     ${
       project.image
-        ? `<div class="project__media"><img src="${project.image}" alt="${project.imageAlt || project.name}" loading="lazy"></div>`
+        ? `<div class="project__media${project.imageFit === "contain" ? " project__media--contain" : ""}"><img src="${project.image}" alt="${project.imageAlt || project.name}" loading="lazy"></div>`
         : ""
     }
     <div class="project__body">
@@ -562,8 +541,8 @@ const pageTemplate = () => `
       ${heroSection()}
       ${aboutSection()}
       ${educationSection()}
-      ${placeholderSection("03", "coursework", "Coursework", "COURSEWORK")}
-      ${placeholderSection("04", "research", "Research", "RESEARCH")}
+      ${courseworkSection()}
+      ${researchSection()}
       ${experienceSection()}
       ${projectsSection()}
       ${skillsSection()}
@@ -678,21 +657,7 @@ const setupCopyEmail = () => {
   });
 };
 
-/* Ambient background: faint drifting logos and code snippets on a canvas. */
-const BG_LOGOS = [
-  "python-org-logo.png",
-  "github-blog-logo.png",
-  "linkedin-com-logo.png",
-  "google-com-logo.png",
-  "react-dev-logo.png",
-  "nodejs-org-logo.png",
-  "docker-com-logo.png",
-  "typescript-com-logo.png",
-  "vercel-com-logo.png",
-  "cursor-com-logo.png",
-  "claude-ai-logo.png",
-];
-
+/* Ambient background: faint drifting code snippets on a canvas. */
 const BG_SNIPPETS = [
   "V = I * R;",
   "P = V * I * cos(phi);",
@@ -732,13 +697,6 @@ const startBackground = () => {
   const rand = (min, max) => min + Math.random() * (max - min);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-  const logos = [];
-  BG_LOGOS.forEach((file) => {
-    const img = new Image();
-    img.onload = () => logos.push(img);
-    img.src = `${LOGO_DIR}${file}`;
-  });
-
   let width = 0;
   let height = 0;
   const resize = () => {
@@ -770,12 +728,9 @@ const startBackground = () => {
     const angle = rand(0, Math.PI * 2);
     const speed = rand(0.15, 0.5);
     const life = rand(450, 1000);
-    const asLogo = logos.length > 0 && Math.random() < 0.5;
     const size = rand(26, 52);
     return {
-      kind: asLogo ? "logo" : "code",
-      img: asLogo ? pick(logos) : null,
-      text: asLogo ? "" : pick(BG_SNIPPETS),
+      text: pick(BG_SNIPPETS),
       color: pick(BG_COLORS),
       size,
       fontSize: Math.round(rand(13, 17)),
@@ -783,9 +738,9 @@ const startBackground = () => {
       y: initial ? rand(0, height) : Math.random() < 0.5 ? -size : height + size,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      rot: asLogo ? rand(0, Math.PI * 2) : rand(-0.04, 0.04),
-      spin: asLogo ? rand(-0.0025, 0.0025) : rand(-0.0005, 0.0005),
-      opacity: asLogo ? rand(0.08, 0.18) : rand(0.08, 0.16),
+      rot: rand(-0.04, 0.04),
+      spin: rand(-0.0005, 0.0005),
+      opacity: rand(0.08, 0.16),
       age: initial ? Math.floor(rand(0, life)) : 0,
       life,
     };
@@ -824,13 +779,9 @@ const startBackground = () => {
         ctx.globalAlpha = alpha;
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        if (p.kind === "logo") {
-          ctx.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size);
-        } else {
-          ctx.font = `400 ${p.fontSize}px ${MONO}`;
-          ctx.fillStyle = p.color;
-          ctx.fillText(p.text, 0, 0);
-        }
+        ctx.font = `400 ${p.fontSize}px ${MONO}`;
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, 0, 0);
         ctx.restore();
       }
 

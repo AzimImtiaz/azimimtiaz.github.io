@@ -1,11 +1,156 @@
 heading: Projects
 
 items:
+  - name: Solar PV System with MPPT
+    category: Power Electronics & Renewable Energy
+    role: Personal Project
+    period: 2026
+    layout: hero
+    image: ./assets/projects/pv-mppt-shading.png
+    imageAlt: PV power and duty cycle of three trackers before and after partial shading; the particle swarm tracker returns to the available maximum
+    imageFit: contain
+    description: >-
+      A PV string and boost converter with three maximum power point trackers: perturb and observe,
+      incremental conductance and particle swarm. Over 24 random shading patterns in simulation, the
+      particle swarm tracker reached 99.4 % of the maximum power on average, against 85.5 % for
+      perturb and observe. A Simulink model serves as an independent check.
+    techStack:
+      - MATLAB
+      - Simulink
+      - Boost Converter
+      - MPPT
+      - Solar PV
+    links:
+      - label: View on GitHub
+        href: https://github.com/AzimImtiaz/eee-matlab-portfolio/tree/main/Level-3/03-Solar-PV-MPPT
+
+  - name: ECG & Audio Signal Processing
+    category: Signal Processing
+    role: Personal Project
+    period: 2026
+    layout: half
+    image: ./assets/projects/ecg-filter-chain.png
+    imageAlt: Synthetic ECG with noise, and the same signal after filtering compared with the clean reference
+    imageFit: contain
+    description: >-
+      Compares filters for baseline wander and mains interference by their effect on the ECG waveform,
+      not only by SNR. Includes Pan-Tompkins heartbeat detection, tested on synthetic signals and a
+      28-second excerpt of MIT-BIH record 200.
+    techStack:
+      - MATLAB
+      - Digital Filters
+      - Pan-Tompkins
+      - LMS Adaptive Filter
+    links:
+      - label: View on GitHub
+        href: https://github.com/AzimImtiaz/eee-matlab-portfolio/tree/main/Level-3/06-Biomedical-Audio-Signal-Processing
+
+  - name: 8086 Microprocessor Simulator
+    category: Microprocessors
+    role: Personal Project
+    period: 2026
+    layout: half
+    image: ./assets/projects/8086-keypad-display.png
+    imageAlt: Signals of a simulated keypad scan, with the digits shown on a seven-segment display
+    imageFit: contain
+    description: >-
+      An assembler and a processor model that run machine code for a documented subset of the 8086,
+      with parallel I/O, timer and interrupt controller chips. Arithmetic results and flags were
+      checked against 3000 cases recorded on a real x86 processor.
+    techStack:
+      - MATLAB
+      - 8086 Assembly
+      - "8255"
+      - "8259"
+      - "8253"
+    links:
+      - label: View on GitHub
+        href: https://github.com/AzimImtiaz/eee-matlab-portfolio/tree/main/Level-3/04-8086-Microprocessor-Simulator
+
+  - name: LIFEORA
+    category: Web & Android App
+    role: Personal Project
+    period: 2026
+    layout: half
+    image: ./assets/projects/lifeora-dashboard.png
+    imageAlt: LIFEORA dashboard on a phone, with sample data
+    description: >-
+      An app for study, money, tasks and health that runs in the browser and on Android. The Android
+      app works offline, backups are encrypted on the device, and row-level security in the database
+      keeps each account's data separate. It is an early version.
+    techStack:
+      - TypeScript
+      - React
+      - PostgreSQL
+      - Supabase
+      - Capacitor
+    links:
+      - label: View on GitHub
+        href: https://github.com/AzimImtiaz/Lifeora
+
+  - name: Python Applications
+    category: Software
+    role: Personal Project
+    period: 2026
+    layout: half
+    image: ./assets/projects/tilltale-report.png
+    imageAlt: Sales report with charts made by TillTale from sample data
+    description: >-
+      Five small, tested applications: billing for a pizza shop, a folder organiser that can undo every
+      run, a broken-link checker, a web app for shared costs, and a tool that turns sales data into a
+      report with charts.
+    techStack:
+      - Python
+      - SQLite
+      - Flask
+      - pandas
+      - Matplotlib
+    links:
+      - label: View on GitHub
+        href: https://github.com/AzimImtiaz/python-projects
+
+  - name: Webcam Heart Rate Estimation
+    category: Computer Vision & Biomedical
+    role: Personal Project
+    period: 2026
+    layout: half
+    description: >-
+      Estimates heart rate from a video of a face. The face is detected once and then tracked, and the
+      detector runs again only when tracking fails. On 32 held-out recordings of seated people the mean
+      error was 1.68 BPM. Built on a prototype by rasadi71, with permission. Research code, not a
+      medical device.
+    techStack:
+      - Python
+      - OpenCV
+      - MediaPipe
+      - rPPG
+    links:
+      - label: View on GitHub
+        href: https://github.com/AzimImtiaz/rppg-heart-rate-tracking
+
+  - name: C++ Problem Solving
+    category: Algorithms
+    role: Personal Project
+    period: 2026
+    layout: half
+    description: >-
+      Explained C++17 solutions to 60 Codeforces, CSES and LeetCode problems, indexed by platform and
+      topic, with time and space complexity, four reusable algorithm templates and a one-command test
+      runner.
+    techStack:
+      - C++17
+      - Data Structures
+      - Algorithms
+      - Dynamic Programming
+    links:
+      - label: View on GitHub
+        href: https://github.com/AzimImtiaz/cpp-problem-solving
+
   - name: 64 kVA Distribution Transformer Design
     category: Power Engineering
     role: Electrical Engineering Student
     period: 2025
-    layout: hero
+    layout: third
     description: >-
       Designed a 64 kVA distribution transformer using a Delta-Star (Δ-Y) configuration with a
       6.6 kV primary and 433 V secondary voltage, focusing on practical electrical design and
@@ -22,7 +167,7 @@ items:
     category: Electronics
     role: Engineering Student
     period: 2025
-    layout: half
+    layout: third
     description: >-
       Developed a multi-level water level monitoring system with automatic pump control and an
       alarm system using a 555 Timer IC and electronic switching circuits.
@@ -38,7 +183,7 @@ items:
     category: Embedded Systems & IoT
     role: Engineering Student
     period: 2026
-    layout: half
+    layout: third
     description: >-
       Developed an ECG monitoring system using an ESP32 and AD8232 ECG sensor, with signal
       acquisition and IoT connectivity for remote monitoring and data visualization.
@@ -50,4 +195,3 @@ items:
       - IoT
       - Ubidots
     links: []
-

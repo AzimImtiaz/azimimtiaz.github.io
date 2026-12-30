@@ -1,0 +1,138 @@
+heading: Coursework
+
+summary: >-
+  Core courses of the CUET B.Sc. Engineering (EEE) syllabus, with the MATLAB and Simulink projects
+  I built around them.
+
+# Every project path below is added to this address.
+projectBase: https://github.com/AzimImtiaz/eee-matlab-portfolio/tree/main/
+
+levels:
+  - name: Level-1
+    topic: Circuits, computing and mathematics
+    courses:
+      - code: EEE 111, 112
+        title: Electrical Circuits-I
+        projects:
+          - { label: Circuit Analysis Solver, path: Level-1/01-Electrical-Circuit-Analysis }
+          - { label: RLC Transient Response, path: Level-1/02-RLC-Transient-Response }
+          - { label: Fourier Signal Analysis, path: Level-1/06-Fourier-Signal-Analysis }
+          - { label: Electromagnetic Field Visualization, path: Level-1/07-Electromagnetic-Field-Visualization }
+      - code: EEE 121, 122
+        title: Electrical Circuits-II
+        projects:
+          - { label: AC Circuit and Power Factor Analyzer, path: Level-1/03-AC-Circuit-Analyzer }
+          - { label: Three-Phase System Analyzer, path: Level-1/08-Three-Phase-System-Analyzer }
+      - code: EEE 123, 124
+        title: Computing Method and Techniques for Engineering Analysis
+        projects:
+          - { label: Numerical Methods Toolbox, path: Level-1/04-Numerical-Methods-Toolbox }
+          - { label: Engineering Data Analysis, path: Level-1/10-Engineering-Data-Analysis }
+      - code: Math 123
+        title: Differential Equations and Matrices
+        projects:
+          - { label: Differential Equation Solver, path: Level-1/05-Differential-Equation-Solver }
+      - code: Phy 121, 122
+        title: Engineering Physics
+        projects:
+          - { label: Solar Cell Characteristics, path: Level-1/09-Solar-Cell-Characteristics }
+
+  - name: Level-2
+    topic: Machines, electronics, signals and fields
+    courses:
+      - code: EEE 233, 234
+        title: Electrical Machines-I
+        projects:
+          - { label: DC Motor Speed Control, path: Level-2/01-DC-Motor-Speed-Control }
+          - { label: Single-Phase Transformer, path: Level-2/02-Single-Phase-Transformer }
+          - { label: DC Generator Characteristics, path: Level-2/03-DC-Generator-Characteristics }
+      - code: EEE 235, 236
+        title: Electronics-I
+        projects:
+          - { label: Diode Circuits and Zener Supply, path: Level-2/04-Diode-Circuits }
+      - code: EEE 237
+        title: Signals and Systems
+        projects:
+          - { label: Convolution to Sampling, path: Level-2/05-Signals-and-Systems }
+          - { label: AM Communication System, path: Level-2/06-AM-Communication-System }
+      - code: EEE 240
+        title: Electrical Machine Design
+        projects:
+          - { label: Transformer Design Optimiser, path: Level-2/12-Transformer-Design-Optimiser }
+      - code: EEE 241
+        title: Electromagnetic Field
+        projects:
+          - { label: Electrostatic Field Solver, path: Level-2/07-Electrostatic-Field-Solver }
+      - code: EEE 243, 244
+        title: Electrical Machines-II
+        projects:
+          - { label: Three-Phase Induction Motor, path: Level-2/08-Three-Phase-Induction-Motor }
+          - { label: Synchronous Machine, path: Level-2/09-Synchronous-Machine }
+      - code: EEE 245, 246
+        title: Electronics-II
+        projects:
+          - { label: Op-Amps and Active Filters, path: Level-2/10-Op-Amp-and-Active-Filters }
+          - { label: Feedback Stability and Oscillators, path: Level-2/11-Feedback-Stability-and-Oscillators }
+
+  - name: Level-3
+    topic: Power, control, communication and processors
+    courses:
+      - code: EEE 351, 352
+        title: Digital Electronics
+        projects:
+          - { label: Digital Electronics Laboratory, path: Level-3/07-Digital-Electronics-Laboratory }
+      - code: EEE 353, 354
+        title: Measurement and Instrumentation
+        projects:
+          - { label: Measurement Laboratory, path: Level-3/08-Measurement-Instrumentation-Lab }
+      - code: EEE 355, 356
+        title: Microwave and Antenna Engineering
+        projects:
+          - { label: Antenna Design Simulator, path: Level-3/10-Antenna-Design-Simulator }
+          - { label: Smith Chart Analyzer, path: Level-3/11-Microwave-Smith-Chart-Analyzer }
+      - code: EEE 357, 358
+        title: Power Transmission and Distribution
+        projects:
+          - { label: Transmission and Distribution Analyzer, path: Level-3/09-Transmission-Distribution-Analyzer }
+      - code: EEE 359, 360
+        title: Control Systems
+        projects:
+          - { label: Control System Analyzer, path: Level-3/01-Control-System-Analyzer }
+      - code: EEE 361, 362
+        title: Power Electronics
+        projects:
+          - { label: Power Electronics Laboratory, path: Level-3/02-Power-Electronics-Laboratory }
+          - { label: Solar PV with MPPT, path: Level-3/03-Solar-PV-MPPT }
+      - code: EEE 363, 364
+        title: Microprocessor and Interfacing
+        projects:
+          - { label: 8086 Simulator, path: Level-3/04-8086-Microprocessor-Simulator }
+      - code: EEE 365, 366
+        title: Digital Signal Processing
+        projects:
+          - { label: DSP Toolkit, path: Level-3/05-Digital-Signal-Processing }
+          - { label: Biomedical and Audio Processing, path: Level-3/06-Biomedical-Audio-Signal-Processing }
+      - code: EEE 367, 368
+        title: Electronic Communication
+      - code: EEE 369
+        title: Semiconductor Physics and Devices
+        projects:
+          - { label: Semiconductor Device Laboratory, path: Level-3/12-Semiconductor-Device-Laboratory }
+
+  - name: Level-4
+    topic: Final-year courses and thesis
+    courses:
+      - code: EEE 471, 472
+        title: Power System Analysis
+      - code: EEE 473, 474
+        title: Telecommunication Engineering
+      - code: EEE 475, 476
+        title: VLSI Technology
+      - code: EEE 481
+        title: Power Stations
+      - code: EEE 483, 484
+        title: Switchgear and Protection
+      - code: EEE 460
+        title: Electrical Services Design
+      - code: EEE 400
+        title: Project/Thesis

@@ -8,7 +8,8 @@ The page is plain HTML, CSS and JavaScript, with no build step. `assets/main.js`
 |---|---|
 | Name, title and main links | `content/hero.yaml` |
 | Summary and focus areas | `content/profiles.yaml` |
-| Projects | `content/projects.yaml` |
+| Projects | `content/projects.yaml`, pictures in `assets/projects/` |
+| Coursework, research | `content/coursework.yaml`, `content/research.yaml` |
 | Skills, languages | `content/skills.yaml`, `content/languages.yaml` |
 | Education, experience | `content/education.yaml`, `content/experience.yaml` |
 | Contact details | `content/contact.yaml` |

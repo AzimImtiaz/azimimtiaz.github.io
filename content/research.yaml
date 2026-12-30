@@ -1,0 +1,32 @@
+heading: Research
+
+summary: Questions I have worked on so far, and the areas I want to go further in.
+
+interests:
+  - Power electronics, maximum power point tracking and digital control of converters
+  - Photovoltaics and solar cell modelling
+  - Biomedical signal processing, including heart rate from video
+
+studies:
+  - title: Can face tracking replace face detection when measuring heart rate from video?
+    meta: Remote photoplethysmography (rPPG) · Python, OpenCV, MediaPipe
+    summary: >-
+      Tested on 32 held-out UBFC-rPPG recordings of seated people. Compared with detecting the face
+      in every frame, tracking raised the mean error by only 0.04 BPM (1.68 against 1.64 BPM) and took
+      about half the processing time. It was no more accurate than simpler methods, and it has not been
+      tested on people who move. Built on a prototype by
+      <a class="link" href="https://github.com/rasadi71/Heart-beat-Detection-by-python" target="_blank" rel="noopener noreferrer">rasadi71</a>,
+      with permission.
+    links:
+      - label: Code and results
+        href: https://github.com/AzimImtiaz/rppg-heart-rate-tracking
+
+  - title: Which maximum power point tracker copes best with partial shading?
+    meta: Photovoltaics and power electronics · MATLAB, Simulink
+    summary: >-
+      Simulated a PV string and boost converter with three trackers. Over 24 random shading patterns,
+      a particle swarm tracker reached 99.4 % of the available maximum power on average, against 85.5 %
+      for perturb and observe. Without shading, perturb and observe collected slightly more energy.
+    links:
+      - label: Model and results
+        href: https://github.com/AzimImtiaz/eee-matlab-portfolio/tree/main/Level-3/03-Solar-PV-MPPT
