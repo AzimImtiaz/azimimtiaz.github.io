@@ -1009,7 +1009,8 @@ main {
   gap: 6px;
 }
 
-.project .chip {
+.project .chip,
+.skill-box .chip {
   padding: 4px 10px;
   font-size: 0.74rem;
   font-weight: 500;
@@ -1031,6 +1032,11 @@ main {
 
 .skill-box {
   padding: 20px 18px 22px;
+}
+
+.skill-box .chip {
+  font-size: 0.8rem;
+  color: var(--body);
 }
 
 .skill-box__head {
@@ -1157,10 +1163,6 @@ main {
   .skills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
-  }
-
-  .skill-box:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
 
   .edu__head {
@@ -1304,6 +1306,10 @@ main {
   .levels {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+  }
+
+  .skills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   /* Bento grid for projects */

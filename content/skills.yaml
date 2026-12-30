@@ -1,54 +1,54 @@
 heading: Skills
 
+# Strongest or most used first in every group.
 categories:
-  - name: Simulation & Engineering Software
+  - name: Engineering Areas
+    items:
+      - Power Converters & MPPT
+      - Transformer Design
+      - Electrical Machine Modelling
+      - Load Flow Analysis
+      - Control System Design
+      - Digital Filter Design
+
+  - name: Simulation & Design Tools
     items:
       - MATLAB
       - Simulink
-      - ADS (Advanced Design System)
       - LTspice
       - OrCAD PSpice
-      - Ansys Lumerical
       - Proteus
       - AutoCAD Electrical
-      - Circuit Simulation
-      - Electrical System Analysis
+      - ADS (Advanced Design System)
+      - Ansys Lumerical
 
   - name: Embedded Systems & IoT
     items:
       - ESP32
-      - AD8232 ECG Sensor
       - Arduino
-      - Sensors & Data Acquisition
+      - Sensor Interfacing & Calibration
       - MQTT
-      - IoT Systems
       - Ubidots
 
   - name: Programming
     items:
+      - MATLAB
+      - Python
       - C
       - C++
-      - Python
-      - MATLAB Programming
-      - TypeScript
       - SQL
+      - TypeScript
       - 8086 Assembly
 
   - name: Software & Data Tools
     items:
-      - OpenCV & MediaPipe
-      - pandas & Matplotlib
+      - Git & GitHub
+      - pandas
+      - Matplotlib
+      - OpenCV
+      - MediaPipe
       - Flask
       - React
-      - SQLite & PostgreSQL
-      - Git & GitHub
+      - SQLite
+      - PostgreSQL
       - Microsoft Excel
-
-  - name: Research & Technical Skills
-    items:
-      - Engineering Research
-      - Technical Documentation
-      - Laboratory Experimentation
-      - Data Analysis
-      - Technical Presentation
-      - Project Development

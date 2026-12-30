@@ -2,7 +2,7 @@
 import * as yaml from "./vendor/js-yaml.mjs";
 
 
-const CONTENT_FILES = ["hero", "skills", "projects", "experience", "education", "coursework", "research", "organization", "contact", "profiles"];
+const CONTENT_FILES = ["hero", "skills", "languages", "projects", "experience", "education", "coursework", "research", "organization", "contact", "profiles"];
 const AVATAR_SRC = "./azim-avatar.png";
 const DEFAULT_FOCUS = ["MATLAB", "Simulink", "Power Systems", "Renewable Energy", "Embedded Systems", "Circuit Design"];
 
@@ -470,25 +470,33 @@ const projectsSection = () => {
     </section>`;
 };
 
-const skillsSection = () => `
-  <section id="skills" class="section">
-    <div class="wrap">
-      ${sectionHead("06", "Skills", "Skills", "TECHNICAL SKILLS & COMPETENCIES")}
-      <div class="skills">
-        ${each(
-          state.site.skills.categories,
-          (cat, i) => `
-          <div class="card skill-box reveal">
-            <div class="skill-box__head">
-              <span class="skill-box__index">${String(i + 1).padStart(2, "0")}</span>
-              <h3 class="skill-box__name">${cat.name}</h3>
-            </div>
-            <ul class="list list--roomy">${each(cat.items, (s) => `<li>${s}</li>`)}</ul>
-          </div>`
-        )}
-      </div>
+const skillBox = (name, index, body) => `
+  <div class="card skill-box reveal">
+    <div class="skill-box__head">
+      <span class="skill-box__index">${String(index + 1).padStart(2, "0")}</span>
+      <h3 class="skill-box__name">${name}</h3>
     </div>
-  </section>`;
+    ${body}
+  </div>`;
+
+const skillsSection = () => {
+  const { skills, languages } = state.site;
+  const plainChip = (label) => `<span class="chip"><span>${label}</span></span>`;
+  return `
+    <section id="skills" class="section">
+      <div class="wrap">
+        ${sectionHead("06", "Skills", skills.heading, "TECHNICAL SKILLS & COMPETENCIES")}
+        <div class="skills">
+          ${each(skills.categories, (cat, i) => skillBox(cat.name, i, `<div class="chips">${each(cat.items, plainChip)}</div>`))}
+          ${skillBox(
+            languages.heading,
+            skills.categories.length,
+            `<ul class="list">${each(languages.items, (l) => `<li><strong>${l.name}:</strong> ${l.level}</li>`)}</ul>`
+          )}
+        </div>
+      </div>
+    </section>`;
+};
 
 const contactSection = () => {
   const { contact } = state.site;
