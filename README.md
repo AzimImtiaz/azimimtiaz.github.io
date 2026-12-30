@@ -12,6 +12,7 @@ The page is plain HTML, CSS and JavaScript, with no build step. `assets/main.js`
 | Coursework, research | `content/coursework.yaml`, `content/research.yaml` |
 | Skills, languages | `content/skills.yaml`, `content/languages.yaml` |
 | Education, experience | `content/education.yaml`, `content/experience.yaml` |
+| Organizations | `content/organization.yaml` |
 | Contact details | `content/contact.yaml` |
 | Colours and layout | `assets/main.css` |
 

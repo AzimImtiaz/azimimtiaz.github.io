@@ -2,7 +2,7 @@
 import * as yaml from "./vendor/js-yaml.mjs";
 
 
-const CONTENT_FILES = ["hero", "skills", "projects", "experience", "education", "coursework", "research", "contact", "profiles"];
+const CONTENT_FILES = ["hero", "skills", "projects", "experience", "education", "coursework", "research", "organization", "contact", "profiles"];
 const AVATAR_SRC = "./azim-avatar.png";
 const DEFAULT_FOCUS = ["MATLAB", "Simulink", "Power Systems", "Renewable Energy", "Embedded Systems", "Circuit Design"];
 
@@ -17,11 +17,6 @@ const NAV = [
   ["organization", "Organization"],
   ["contact", "Contact"],
 ];
-
-// Sections that do not have YAML content yet.
-const PLACEHOLDER_TEXT = {
-  organization: "Organizational involvement, leadership roles, and memberships will be added here.",
-};
 
 const state = { site: null, profiles: null, slug: "", profile: null, showSelector: false };
 const root = document.getElementById("root");
@@ -357,13 +352,25 @@ const researchSection = () => {
     </section>`;
 };
 
-const placeholderSection = (num, id, title, printTitle) => `
-  <section id="${id}" class="section">
-    <div class="wrap">
-      ${sectionHead(num, title, title, printTitle)}
-      <div class="card reveal"><p class="prose-line">${PLACEHOLDER_TEXT[id]}</p></div>
-    </div>
-  </section>`;
+const organizationSection = () => {
+  const { organization } = state.site;
+  return `
+    <section id="organization" class="section">
+      <div class="wrap">
+        ${sectionHead("08", "Organizations", organization.heading, "ORGANIZATIONS")}
+        <div class="stack">
+          ${each(
+            organization.items,
+            (item) => `
+            <article class="card edu reveal">
+              <h3 class="card__title">${item.role}</h3>
+              <p class="meta">${item.name}</p>
+            </article>`
+          )}
+        </div>
+      </div>
+    </section>`;
+};
 
 const jobCard = (role) => {
   const company = role.website
@@ -387,7 +394,7 @@ const jobCard = (role) => {
           </div>
         </div>
         <p class="prose-line">${role.summary}</p>
-        <ul class="list">${each(role.bullets, (b) => `<li>${b}</li>`)}</ul>
+        ${role.bullets ? `<ul class="list">${each(role.bullets, (b) => `<li>${b}</li>`)}</ul>` : ""}
         <div class="chips">${each(role.techStack, chip)}</div>
       </div>
     </article>`;
@@ -546,7 +553,7 @@ const pageTemplate = () => `
       ${experienceSection()}
       ${projectsSection()}
       ${skillsSection()}
-      ${placeholderSection("08", "organization", "Organizations", "ORGANIZATIONS")}
+      ${organizationSection()}
       ${contactSection()}
     </main>
     ${footer()}
