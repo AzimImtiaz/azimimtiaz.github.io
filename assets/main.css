@@ -910,6 +910,19 @@ main {
   font-size: 0.9rem;
 }
 
+.job__previous {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.job__previous .card__title {
+  margin: 0;
+}
+
 /* Projects */
 .projects {
   display: grid;
@@ -940,6 +953,12 @@ main {
   object-fit: cover;
   object-position: top;
   transition: transform 0.6s ease;
+}
+
+.projects__more {
+  margin-top: 20px;
+  font-size: 0.92rem;
+  color: var(--muted);
 }
 
 .project__media--contain {
@@ -1538,11 +1557,6 @@ main {
   .section {
     padding: 0;
     margin: 0 0 16px;
-  }
-
-  #experience,
-  #projects {
-    break-before: page;
   }
 
   .section__head {

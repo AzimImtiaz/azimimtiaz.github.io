@@ -9,12 +9,12 @@ const DEFAULT_FOCUS = ["MATLAB", "Simulink", "Power Systems", "Renewable Energy"
 const NAV = [
   ["about", "About"],
   ["education", "Education"],
-  ["coursework", "Coursework"],
+  ["projects", "Projects"],
   ["research", "Research"],
   ["experience", "Experience"],
-  ["projects", "Projects"],
   ["skills", "Skills"],
-  ["organization", "Organization"],
+  ["coursework", "Coursework"],
+  ["organization", "Organizations"],
   ["contact", "Contact"],
 ];
 
@@ -310,7 +310,7 @@ const courseworkSection = () => {
   return `
     <section id="coursework" class="section">
       <div class="wrap">
-        ${sectionHead("03", "Coursework", coursework.heading, "RELEVANT COURSEWORK", coursework.summary)}
+        ${sectionHead("07", "Coursework", coursework.heading, "RELEVANT COURSEWORK", coursework.summary)}
         <div class="levels">
           ${each(
             coursework.levels,
@@ -400,6 +400,17 @@ const jobCard = (role) => {
         </div>
         ${role.summary ? `<p class="prose-line">${role.summary}</p>` : ""}
         ${role.bullets ? `<ul class="list">${each(role.bullets, (b) => `<li>${b}</li>`)}</ul>` : ""}
+        ${
+          role.previousRole
+            ? `<div class="job__previous">
+                <div>
+                  <h4 class="card__title">${role.previousRole.title}</h4>
+                  <p class="meta">Previous role, before promotion to ${role.title}</p>
+                </div>
+                <div class="job__when meta"><span>${role.previousRole.period}</span></div>
+              </div>`
+            : ""
+        }
         <div class="chips">${each(role.techStack, chip)}</div>
       </div>
     </article>`;
@@ -428,10 +439,10 @@ const projectCard = (project, printed) => `
         <div>
           <h3 class="project__title">${project.name}</h3>
           <p class="meta">
-            ${project.category ? `${project.category} · ` : ""}${project.role}${project.period ? `<span class="project__period"> · ${project.period}</span>` : ""}
+            ${project.category}${project.period ? `<span class="project__period"> · ${project.period}</span>` : ""}
           </p>
         </div>
-        <div class="project__links">${each(project.links, linkWithLogo)}</div>
+        ${project.links ? `<div class="project__links">${each(project.links, linkWithLogo)}</div>` : ""}
       </div>
       <p class="prose-line">${project.description}</p>
       <div class="chips">${each(project.techStack, chip)}</div>
@@ -444,10 +455,17 @@ const projectsSection = () => {
   return `
     <section id="projects" class="section">
       <div class="wrap">
-        ${sectionHead("06", "Projects", projects.heading, "PROJECTS")}
+        ${sectionHead("03", "Projects", projects.heading, "PROJECTS")}
         <div class="projects">
           ${each(projects.items, (p) => projectCard(p, printed.includes(p.name)))}
         </div>
+        ${
+          projects.more
+            ? `<p class="projects__more print-hide">More on GitHub: ${projects.more
+                .map((l) => `<a class="link" href="${l.href}"${linkAttrs(l.href)}>${l.label}</a>`)
+                .join(" · ")}</p>`
+            : ""
+        }
       </div>
     </section>`;
 };
@@ -455,7 +473,7 @@ const projectsSection = () => {
 const skillsSection = () => `
   <section id="skills" class="section">
     <div class="wrap">
-      ${sectionHead("07", "Tech Stack", "Skills", "TECHNICAL SKILLS & COMPETENCIES")}
+      ${sectionHead("06", "Skills", "Skills", "TECHNICAL SKILLS & COMPETENCIES")}
       <div class="skills">
         ${each(
           state.site.skills.categories,
@@ -553,11 +571,11 @@ const pageTemplate = () => `
       ${heroSection()}
       ${aboutSection()}
       ${educationSection()}
-      ${courseworkSection()}
+      ${projectsSection()}
       ${researchSection()}
       ${experienceSection()}
-      ${projectsSection()}
       ${skillsSection()}
+      ${courseworkSection()}
       ${organizationSection()}
       ${contactSection()}
     </main>

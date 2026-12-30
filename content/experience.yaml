@@ -21,14 +21,13 @@ roles:
       - Communicated with sponsors and coordinated sponsorship-related requirements.
       - Contributed to promotional activities, announcements, and event materials.
       - Worked with the organizing team to ensure smooth execution of the event.
+    # Earlier role in the same organization, shown at the bottom of the card.
+    previousRole:
+      title: Junior Executive
+      period: Oct 2024 – Jun 2025
 
   - company: Hult Prize 2025 (CUET Campus)
     title: Executive, Judges and Participants Management
     location: Chittagong University of Engineering & Technology, Bangladesh
     period: Feb 2025 – Oct 2025
     summary: Managed judges and participants for the CUET campus round.
-
-  - company: CUET Integration Bee
-    title: Junior Executive
-    location: Chittagong University of Engineering & Technology, Bangladesh
-    period: Oct 2024 – Jun 2025

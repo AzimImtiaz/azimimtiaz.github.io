@@ -5,7 +5,7 @@ backend:
 
   printTitle: Electrical & Electronic Engineering Student • Power, Electronics & Renewable Energy
 
-  summaryHeading: PROFILE SUMMARY
+  summaryHeading: Profile Summary
 
   summaryParagraphs:
     - >-
@@ -28,7 +28,6 @@ backend:
     - Solar PV System with MPPT
     - ECG & Audio Signal Processing
     - 8086 Microprocessor Simulator
-    - Webcam Heart Rate Estimation
-    - LIFEORA
     - 64 kVA Distribution Transformer Design
     - ESP32-Based ECG Monitoring System
+    - LIFEORA

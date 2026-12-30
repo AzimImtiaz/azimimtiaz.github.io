@@ -1,213 +1,101 @@
 heading: Projects
 
+# Only the strongest projects, one or two sentences each. The rest are linked under "more".
 items:
   - name: Solar PV System with MPPT
-    category: Power Electronics & Renewable Energy
-    role: Personal Project
+    category: Power Electronics
     period: 2026
-    layout: hero
+    layout: third
     image: ./assets/projects/pv-mppt-shading.png
     imageAlt: PV power and duty cycle of three trackers before and after partial shading; the particle swarm tracker returns to the available maximum
     imageFit: contain
     description: >-
-      A PV string and boost converter with three maximum power point trackers: perturb and observe,
-      incremental conductance and particle swarm. Over 24 random shading patterns in simulation, the
-      particle swarm tracker reached 99.4 % of the maximum power on average, against 85.5 % for
-      perturb and observe. A Simulink model serves as an independent check.
+      PV string and boost converter with three power point trackers. In simulated random shading, the
+      best one reached 99.4 % of the maximum power on average, against 85.5 % for the standard method.
     techStack:
       - MATLAB
       - Simulink
-      - Boost Converter
-      - MPPT
-      - Solar PV
     links:
       - label: View on GitHub
         href: https://github.com/AzimImtiaz/eee-matlab-portfolio/tree/main/Level-3/03-Solar-PV-MPPT
 
   - name: ECG & Audio Signal Processing
     category: Signal Processing
-    role: Personal Project
     period: 2026
-    layout: half
+    layout: third
     image: ./assets/projects/ecg-filter-chain.png
     imageAlt: Synthetic ECG with noise, and the same signal after filtering compared with the clean reference
     imageFit: contain
     description: >-
-      Compares filters for baseline wander and mains interference by their effect on the ECG waveform,
-      not only by SNR. Includes Pan-Tompkins heartbeat detection, tested on synthetic signals and a
-      28-second excerpt of MIT-BIH record 200.
+      Removes noise from ECG signals without distorting the waveform, and detects heartbeats with the
+      Pan-Tompkins method.
     techStack:
       - MATLAB
       - Digital Filters
-      - Pan-Tompkins
-      - LMS Adaptive Filter
     links:
       - label: View on GitHub
         href: https://github.com/AzimImtiaz/eee-matlab-portfolio/tree/main/Level-3/06-Biomedical-Audio-Signal-Processing
 
   - name: 8086 Microprocessor Simulator
     category: Microprocessors
-    role: Personal Project
     period: 2026
-    layout: half
+    layout: third
     image: ./assets/projects/8086-keypad-display.png
     imageAlt: Signals of a simulated keypad scan, with the digits shown on a seven-segment display
     imageFit: contain
     description: >-
-      An assembler and a processor model that run machine code for a documented subset of the 8086,
-      with parallel I/O, timer and interrupt controller chips. Arithmetic results and flags were
-      checked against 3000 cases recorded on a real x86 processor.
+      Assembler and processor model for a subset of the 8086, checked against 3000 cases recorded on a
+      real x86 processor.
     techStack:
       - MATLAB
       - 8086 Assembly
-      - "8255"
-      - "8259"
-      - "8253"
     links:
       - label: View on GitHub
         href: https://github.com/AzimImtiaz/eee-matlab-portfolio/tree/main/Level-3/04-8086-Microprocessor-Simulator
 
+  - name: 64 kVA Distribution Transformer Design
+    category: Power Engineering
+    period: 2025
+    layout: third
+    description: >-
+      Designed a delta-star transformer, 6.6 kV to 433 V, balancing voltage regulation and efficiency
+      against material cost.
+    techStack:
+      - AutoCAD Electrical
+      - MATLAB
+
+  - name: ESP32-Based ECG Monitoring System
+    category: Embedded Systems & IoT
+    period: 2026
+    layout: third
+    description: >-
+      Reads an ECG with an AD8232 sensor and sends it over MQTT for remote monitoring on a live
+      dashboard.
+    techStack:
+      - ESP32
+      - AD8232
+      - MQTT
+      - Ubidots
+
   - name: LIFEORA
     category: Web & Android App
-    role: Personal Project
     period: 2026
-    layout: half
-    image: ./assets/projects/lifeora-dashboard.png
-    imageAlt: LIFEORA dashboard on a phone, with sample data
+    layout: third
     description: >-
-      An app for study, money, tasks and health that runs in the browser and on Android. The Android
-      app works offline, backups are encrypted on the device, and row-level security in the database
-      keeps each account's data separate. It is an early version.
+      App for study, money, tasks and health. The Android version works offline, and backups are
+      encrypted on the device.
     techStack:
       - TypeScript
       - React
       - PostgreSQL
-      - Supabase
-      - Capacitor
     links:
       - label: View on GitHub
         href: https://github.com/AzimImtiaz/Lifeora
 
-  - name: Python Applications
-    category: Software
-    role: Personal Project
-    period: 2026
-    layout: half
-    image: ./assets/projects/tilltale-report.png
-    imageAlt: Sales report with charts made by TillTale from sample data
-    description: >-
-      Five small, tested applications: billing for a pizza shop, a folder organiser that can undo every
-      run, a broken-link checker, a web app for shared costs, and a tool that turns sales data into a
-      report with charts.
-    techStack:
-      - Python
-      - SQLite
-      - Flask
-      - pandas
-      - Matplotlib
-    links:
-      - label: View on GitHub
-        href: https://github.com/AzimImtiaz/python-projects
-
-  - name: Webcam Heart Rate Estimation
-    category: Computer Vision & Biomedical
-    role: Personal Project
-    period: 2026
-    layout: half
-    description: >-
-      Estimates heart rate from a video of a face. The face is detected once and then tracked, and the
-      detector runs again only when tracking fails. On 32 held-out recordings of seated people the mean
-      error was 1.68 BPM. Built on a prototype by rasadi71, with permission. Research code, not a
-      medical device.
-    techStack:
-      - Python
-      - OpenCV
-      - MediaPipe
-      - rPPG
-    links:
-      - label: View on GitHub
-        href: https://github.com/AzimImtiaz/rppg-heart-rate-tracking
-
-  - name: C++ Problem Solving
-    category: Algorithms
-    role: Personal Project
-    period: 2026
-    layout: half
-    description: >-
-      Explained C++17 solutions to 60 Codeforces, CSES and LeetCode problems, indexed by platform and
-      topic, with time and space complexity, four reusable algorithm templates and a one-command test
-      runner.
-    techStack:
-      - C++17
-      - Data Structures
-      - Algorithms
-      - Dynamic Programming
-    links:
-      - label: View on GitHub
-        href: https://github.com/AzimImtiaz/cpp-problem-solving
-
-  - name: 64 kVA Distribution Transformer Design
-    category: Power Engineering
-    role: Electrical Engineering Student
-    period: 2025
-    layout: half
-    description: >-
-      Designed a 64 kVA distribution transformer using a Delta-Star (Δ-Y) configuration with a
-      6.6 kV primary and 433 V secondary voltage, focusing on practical electrical design and
-      cost-effective implementation.
-    techStack:
-      - AutoCAD Electrical
-      - MATLAB
-      - Transformer Design
-      - Electrical Design
-      - Power Systems
-    links: []
-
-  - name: Multi-Level Water Level Indicator with Pump Control
-    category: Electronics
-    role: Engineering Student
-    period: 2025
-    layout: half
-    description: >-
-      Developed a multi-level water level monitoring system with automatic pump control and an
-      alarm system using a 555 Timer IC and electronic switching circuits.
-    techStack:
-      - 555 Timer IC
-      - Circuit Design
-      - Proteus
-      - Water Level Detection
-      - Automatic Pump Control
-    links: []
-
-  - name: ESP32-Based ECG Monitoring System
-    category: Embedded Systems & IoT
-    role: Engineering Student
-    period: 2026
-    layout: half
-    description: >-
-      Developed an ECG monitoring system using an ESP32 and AD8232 ECG sensor, with signal
-      acquisition and IoT connectivity for remote monitoring and data visualization.
-    techStack:
-      - ESP32
-      - AD8232
-      - ECG Signal Acquisition
-      - MQTT
-      - IoT
-      - Ubidots
-    links: []
-
-  - name: ESP32 Temperature & Humidity Monitor
-    category: Embedded Systems & Instrumentation
-    role: Course Project (EEE 354)
-    period: 2026
-    layout: half
-    description: >-
-      Developed a low-cost digital temperature and humidity monitoring system with a project team. It
-      shows real-time readings and warns with an LED and buzzer when the temperature gets high.
-      Calibration and filtering make the readings more accurate and stable.
-    techStack:
-      - ESP32
-      - Sensors
-      - Calibration
-      - Filtering
-    links: []
+more:
+  - label: 34 MATLAB projects
+    href: https://github.com/AzimImtiaz/eee-matlab-portfolio
+  - label: Python applications
+    href: https://github.com/AzimImtiaz/python-projects
+  - label: C++ problem solving
+    href: https://github.com/AzimImtiaz/cpp-problem-solving
